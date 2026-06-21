@@ -1,0 +1,34 @@
+$schema: https://azuremlschemas.azureedge.net/latest/sweepJob.schema.json
+type: sweep
+
+trial:
+  code: ./sweep_src
+  command: >-
+    python train_sweep.py
+    --n_estimators ${{search_space.n_estimators}}
+    --max_depth ${{search_space.max_depth}}
+  environment:
+    image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04
+    conda_file: environment.yaml
+
+compute: azureml:mlopsAdamCluster
+
+search_space:
+  n_estimators:
+    type: choice
+    values: [50, 100, 150, 200]
+  max_depth:
+    type: choice
+    values: [3, 5, 8, 10]
+
+objective:
+  goal: maximize
+  primary_metric: accuracy
+
+
+sampling_algorithm: random
+
+limits:
+  max_total_trials: 8
+  max_concurrent_trials: 2
+  timeout: 3600

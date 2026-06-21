@@ -1,0 +1,4 @@
+iris_model/
+__pycache__/
+*.pyc
+.vscode/
