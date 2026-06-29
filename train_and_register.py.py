@@ -9,8 +9,8 @@ from azure.ai.ml.entities import Model
 import os
 
 # 1. Connexion (indispensable pour l'enregistrement final)
-from azure.identity import AzureCliCredential
-credential = AzureCliCredential()
+from azure.identity import DefaultAzureCredential
+credential = DefaultAzureCredential()
 ml_client = MLClient.from_config(credential=credential)
 
 # 2. MLClient peut directement fournir l'URI de tracking correcte
