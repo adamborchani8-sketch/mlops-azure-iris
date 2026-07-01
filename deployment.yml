@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: iris-deployment
+endpoint_name: iris-endpoint-adamborchani8
+model: azureml:iris-rf-champion:1
+environment: azureml:sklearn-1-3-env:1
+code_configuration:
+  code: ./deploy_src
+  scoring_script: score.py
+instance_type: Standard_DS2_v2
+instance_count: 1

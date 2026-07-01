@@ -1,4 +1,10 @@
-iris_model/
+logs*.txt
+*.log
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+check_model/
+.amlignore
+.amlignore.amltmp
 .vscode/
+iris_model/
